@@ -1,0 +1,164 @@
+/**
+ * SmartSales - Core UI & Table Interactions
+ */
+
+document.addEventListener('DOMContentLoaded', function () {
+    const body = document.body;
+    const toggleBtn = document.getElementById('sidebarToggle');
+    const backdrop = document.getElementById('sidebarBackdrop');
+
+    // Restore desktop sidebar state
+    if (window.innerWidth >= 992 && localStorage.getItem('ss_sidebar_collapsed') === 'true') {
+        body.classList.add('sidebar-collapsed');
+    }
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+            if (window.innerWidth < 992) {
+                body.classList.toggle('sidebar-mobile-open');
+            } else {
+                body.classList.toggle('sidebar-collapsed');
+                localStorage.setItem('ss_sidebar_collapsed', body.classList.contains('sidebar-collapsed'));
+            }
+        });
+    }
+
+    if (backdrop) {
+        backdrop.addEventListener('click', function () {
+            body.classList.remove('sidebar-mobile-open');
+        });
+    }
+
+    // Auto-dismiss flash alerts after 5 seconds
+    document.querySelectorAll('.alert-auto-dismiss').forEach(function (alertEl) {
+        setTimeout(function () {
+            const bsAlert = bootstrap.Alert.getOrCreateInstance(alertEl);
+            bsAlert.close();
+        }, 5000);
+    });
+
+    // Confirmation dialog for delete actions
+    document.querySelectorAll('[data-confirm]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+            const msg = el.getAttribute('data-confirm') || 'Are you sure you want to delete this record?';
+            if (!confirm(msg)) {
+                e.preventDefault();
+            }
+        });
+    });
+
+    // Initialize interactive tables (search, sort, pagination)
+    document.querySelectorAll('table[data-smart-table]').forEach(initSmartTable);
+});
+
+/**
+ * Enhances a table with client-side search, column sorting, and pagination.
+ */
+function initSmartTable(table) {
+    const tbody = table.querySelector('tbody');
+    if (!tbody) return;
+
+    const allRows = Array.from(tbody.querySelectorAll('tr'));
+    const searchSelector = table.getAttribute('data-search-input');
+    const searchInput = searchSelector ? document.querySelector(searchSelector) : null;
+    const pageSize = parseInt(table.getAttribute('data-page-size') || '10', 10);
+    const paginationContainer = document.querySelector(table.getAttribute('data-pagination') || '');
+
+    let currentPage = 1;
+    let filteredRows = [...allRows];
+    let sortCol = -1;
+    let sortAsc = true;
+
+    function render() {
+        const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+
+        allRows.forEach(row => (row.style.display = 'none'));
+        filteredRows.slice(start, end).forEach(row => (row.style.display = ''));
+
+        if (paginationContainer) {
+            renderPagination(totalPages);
+        }
+    }
+
+    function renderPagination(totalPages) {
+        if (filteredRows.length <= pageSize) {
+            paginationContainer.innerHTML = '';
+            return;
+        }
+
+        let html = '<nav><ul class="pagination pagination-sm mb-0">';
+        html += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" data-page="${currentPage - 1}">Prev</a>
+                 </li>`;
+
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
+                html += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" data-page="${i}">${i}</a>
+                         </li>`;
+            } else if (Math.abs(i - currentPage) === 2) {
+                html += '<li class="page-item disabled"><span class="page-link">...</span></li>';
+            }
+        }
+
+        html += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="#" data-page="${currentPage + 1}">Next</a>
+                 </li>`;
+        html += '</ul></nav>';
+
+        paginationContainer.innerHTML = html;
+        paginationContainer.querySelectorAll('a[data-page]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = parseInt(this.getAttribute('data-page'), 10);
+                if (target >= 1 && target <= totalPages) {
+                    currentPage = target;
+                    render();
+                }
+            });
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            filteredRows = allRows.filter(row => row.textContent.toLowerCase().includes(q));
+            currentPage = 1;
+            render();
+        });
+    }
+
+    table.querySelectorAll('thead th.sortable').forEach((th, index) => {
+        th.addEventListener('click', function () {
+            if (sortCol === index) {
+                sortAsc = !sortAsc;
+            } else {
+                sortCol = index;
+                sortAsc = true;
+            }
+
+            filteredRows.sort((a, b) => {
+                const aText = (a.children[index]?.textContent || '').trim();
+                const bText = (b.children[index]?.textContent || '').trim();
+
+                const aNum = parseFloat(aText.replace(/[^0-9.-]+/g, ''));
+                const bNum = parseFloat(bText.replace(/[^0-9.-]+/g, ''));
+
+                if (!isNaN(aNum) && !isNaN(bNum) && /^[\s$€£+-]?[\d,.]+%?$/.test(aText)) {
+                    return sortAsc ? aNum - bNum : bNum - aNum;
+                }
+                return sortAsc ? aText.localeCompare(bText) : bText.localeCompare(aText);
+            });
+
+            filteredRows.forEach(row => tbody.appendChild(row));
+            currentPage = 1;
+            render();
+        });
+    });
+
+    render();
+}
