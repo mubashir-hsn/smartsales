@@ -179,7 +179,7 @@ $flash = getFlash();
                 </button>
             </form>
 
-            <div class="demo-box mt-4">
+            <!-- <div class="demo-box mt-4">
                 <div class="fw-semibold text-dark mb-2">
                     <i class="fa-solid fa-key text-primary me-1"></i>Demo Login Credentials
                 </div>
@@ -193,7 +193,7 @@ $flash = getFlash();
                     <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none"
                             onclick="fillDemo('manager@smartsales.com', 'Manager@123')">Use</button>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 
