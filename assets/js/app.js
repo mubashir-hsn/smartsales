@@ -37,15 +37,72 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 5000);
     });
 
-    // Confirmation dialog for delete actions
-    document.querySelectorAll('[data-confirm]').forEach(function (el) {
-        el.addEventListener('click', function (e) {
+    // Custom confirmation alert modal for delete & destructive actions
+    const confirmModalEl = document.getElementById('ssConfirmModal');
+    const confirmMsgEl = document.getElementById('ssConfirmMessage');
+    const confirmTitleEl = document.getElementById('ssConfirmTitle');
+    const confirmIconEl = document.getElementById('ssConfirmIcon');
+    const confirmIconWrapEl = document.getElementById('ssConfirmIconWrap');
+    const confirmProceedBtn = document.getElementById('ssConfirmProceedBtn');
+    let pendingConfirmTarget = null;
+
+    if (confirmModalEl && confirmProceedBtn) {
+        const confirmModal = bootstrap.Modal.getOrCreateInstance(confirmModalEl);
+
+        document.addEventListener('click', function (e) {
+            const el = e.target.closest('[data-confirm]');
+            if (!el) return;
+
+            if (el.dataset.confirmed === 'true') {
+                delete el.dataset.confirmed;
+                return;
+            }
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            pendingConfirmTarget = el;
             const msg = el.getAttribute('data-confirm') || 'Are you sure you want to delete this record?';
-            if (!confirm(msg)) {
-                e.preventDefault();
+            const isDelete = /delete|remove/i.test(msg);
+            const isRestore = /restore/i.test(msg);
+
+            confirmMsgEl.textContent = msg;
+            if (isDelete) {
+                confirmTitleEl.textContent = 'Confirm Delete';
+                confirmProceedBtn.textContent = 'Yes, Delete';
+                confirmProceedBtn.className = 'btn btn-danger px-3 flex-grow-1';
+                confirmIconEl.className = 'fa-solid fa-trash-can';
+                confirmIconWrapEl.style.background = 'var(--ss-danger-soft)';
+                confirmIconWrapEl.style.color = 'var(--ss-danger)';
+            } else if (isRestore) {
+                confirmTitleEl.textContent = 'Confirm Restore';
+                confirmProceedBtn.textContent = 'Yes, Restore';
+                confirmProceedBtn.className = 'btn btn-success px-3 flex-grow-1';
+                confirmIconEl.className = 'fa-solid fa-rotate-left';
+                confirmIconWrapEl.style.background = 'var(--ss-success-soft)';
+                confirmIconWrapEl.style.color = 'var(--ss-success)';
+            } else {
+                confirmTitleEl.textContent = 'Confirm Action';
+                confirmProceedBtn.textContent = 'Yes, Proceed';
+                confirmProceedBtn.className = 'btn btn-warning text-dark fw-semibold px-3 flex-grow-1';
+                confirmIconEl.className = 'fa-solid fa-triangle-exclamation';
+                confirmIconWrapEl.style.background = 'var(--ss-warning-soft)';
+                confirmIconWrapEl.style.color = 'var(--ss-warning)';
+            }
+
+            confirmModal.show();
+        });
+
+        confirmProceedBtn.addEventListener('click', function () {
+            if (pendingConfirmTarget) {
+                const target = pendingConfirmTarget;
+                pendingConfirmTarget = null;
+                confirmModal.hide();
+                target.dataset.confirmed = 'true';
+                target.click();
             }
         });
-    });
+    }
 
     // Initialize interactive tables (search, sort, pagination)
     document.querySelectorAll('table[data-smart-table]').forEach(initSmartTable);

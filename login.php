@@ -65,7 +65,7 @@ $flash = getFlash();
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            background-color: #fdf7f0;
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -76,36 +76,49 @@ $flash = getFlash();
             width: 100%;
             max-width: 440px;
             background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            border: 1px solid #fed7aa;
+            border-radius: 14px;
             overflow: hidden;
         }
         .login-header {
             padding: 2rem 2rem 1.25rem;
             text-align: center;
+            background-color: #fff3e4;
+            border-bottom: 1px solid #fed7aa;
         }
         .brand-badge {
             width: 52px;
             height: 52px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            border-radius: 12px;
+            background-color: #f97316;
             color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 1.4rem;
             margin-bottom: 1rem;
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
         }
         .login-body {
-            padding: 0 2rem 2rem;
+            padding: 1.5rem 2rem 2rem;
         }
         .demo-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #fdf7f0;
+            border: 1px solid #fed7aa;
             border-radius: 10px;
             padding: 0.85rem 1rem;
             font-size: 0.8rem;
+        }
+        .btn-primary {
+            background-color: #f97316;
+            border-color: #f97316;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #ea580c;
+            border-color: #ea580c;
+        }
+        .form-control:focus {
+            border-color: #f97316;
+            box-shadow: none;
         }
     </style>
 </head>
