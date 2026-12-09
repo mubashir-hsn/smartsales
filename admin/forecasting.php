@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: { callback: v => '$' + v.toLocaleString() }
+                    ticks: { callback: v => 'Rs. ' + v.toLocaleString() }
                 }
             }
         }

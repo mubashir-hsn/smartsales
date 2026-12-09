@@ -148,7 +148,7 @@ function initSmartTable(table) {
                 const aNum = parseFloat(aText.replace(/[^0-9.-]+/g, ''));
                 const bNum = parseFloat(bText.replace(/[^0-9.-]+/g, ''));
 
-                if (!isNaN(aNum) && !isNaN(bNum) && /^[\s$€£+-]?[\d,.]+%?$/.test(aText)) {
+                if (!isNaN(aNum) && !isNaN(bNum) && /^(?:[\s$€£+-]|Rs\.?\s*|PKR\s*)*[\d,.]+%?$/i.test(aText)) {
                     return sortAsc ? aNum - bNum : bNum - aNum;
                 }
                 return sortAsc ? aText.localeCompare(bText) : bText.localeCompare(aText);

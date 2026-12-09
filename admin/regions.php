@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded', function () {
         options: {
             responsive: true,
             scales: {
-                y: { beginAtZero: true, ticks: { callback: v => '$' + v.toLocaleString() } }
+                y: { beginAtZero: true, ticks: { callback: v => 'Rs. ' + v.toLocaleString() } }
             }
         }
     });

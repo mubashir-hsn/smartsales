@@ -47,12 +47,38 @@ function baseUrl(string $path = ''): string
 }
 
 /**
- * Format a number as currency (USD).
+ * Format a number as currency (PKR).
  */
 function formatCurrency(float $amount): string
 {
-    $prefix = $amount < 0 ? '-$' : '$';
-    return $prefix . number_format(abs($amount), 2);
+    $prefix = $amount < 0 ? '-Rs. ' : 'Rs. ';
+    return $prefix . number_format(abs($amount), 0);
+}
+
+/**
+ * Format a large currency amount compactly using K, M, B suffixes (PKR).
+ * Prevents text overflow in KPI cards and summary widgets.
+ */
+function formatCurrencyCompact(float $amount): string
+{
+    $prefix = $amount < 0 ? '-Rs. ' : 'Rs. ';
+    $abs = abs($amount);
+
+    if ($abs >= 1_000_000_000) {
+        $val = rtrim(rtrim(number_format($abs / 1_000_000_000, 2, '.', ''), '0'), '.');
+        return $prefix . $val . 'B';
+    }
+    if ($abs >= 1_000_000) {
+        $val = rtrim(rtrim(number_format($abs / 1_000_000, 2, '.', ''), '0'), '.');
+        return $prefix . $val . 'M';
+    }
+    if ($abs >= 1_000) {
+        $decimals = $abs >= 100_000 ? 0 : 1;
+        $val = rtrim(rtrim(number_format($abs / 1_000, $decimals, '.', ''), '0'), '.');
+        return $prefix . $val . 'K';
+    }
+
+    return $prefix . number_format($abs, 0);
 }
 
 /**

@@ -180,103 +180,103 @@ INSERT INTO `categories` (`id`, `name`, `description`) VALUES
 (5, 'Accessories', 'Keyboards, mice, webcams, headsets, and docking stations'),
 (6, 'Software & Licenses', 'Productivity suites, security licenses, and cloud subscriptions');
 
--- 3. 30 Products (Varied margins to demonstrate DSS margin & profit analytics)
+-- 3. 30 Products (Prices in PKR; varied margins to demonstrate DSS margin & profit analytics)
 INSERT INTO `products` (`id`, `category_id`, `name`, `description`, `cost_price`, `selling_price`) VALUES
-(1, 1, 'ProBook 15 Laptop', '15.6-inch business laptop, 16GB RAM, 512GB SSD', 620.00, 899.00),
-(2, 1, 'UltraView 27" 4K Monitor', 'IPS UHD display with USB-C power delivery', 260.00, 399.00),
-(3, 1, 'TabSlate Pro 11"', 'Lightweight business tablet with stylus support', 310.00, 449.00),
-(4, 1, 'WorkStation Mini PC', 'Compact desktop tower for office deployments', 410.00, 579.00),
-(5, 1, 'LaserJet Pro Printer', 'High-speed monochrome duplex office printer', 195.00, 225.00),
-(6, 2, 'A4 Premium Copy Paper (Case)', '5000 sheets 80gsm bright white paper', 28.00, 42.00),
-(7, 2, 'Executive Gel Pen Pack (24)', 'Smooth-flow black & blue business pens', 12.00, 24.00),
-(8, 2, 'Hardcover Ledger Notebook', 'A4 ruled accounting & meeting notebook', 7.50, 16.00),
-(9, 2, 'Toner Cartridge Black XL', 'High-yield laser toner for enterprise printers', 64.00, 72.00),
-(10, 2, 'Desk Organizer Mesh Set', '6-piece steel mesh stationery organizer', 14.00, 29.00),
-(11, 3, 'ErgoMesh Task Chair', 'Breathable lumbar-support office chair', 145.00, 249.00),
-(12, 3, 'Motorized Standing Desk', 'Dual-motor height-adjustable 60" desk', 290.00, 469.00),
-(13, 3, 'Executive Leather Chair', 'High-back padded conference & executive chair', 210.00, 349.00),
-(14, 3, 'Mobile 3-Drawer Pedestal', 'Lockable steel under-desk filing cabinet', 88.00, 145.00),
-(15, 3, 'Acoustic Desk Divider', 'Sound-absorbing felt workstation panel', 45.00, 79.00),
-(16, 4, 'Wi-Fi 6 Enterprise Router', 'Dual-band high-capacity business router', 110.00, 189.00),
-(17, 4, '24-Port Gigabit Switch', 'Managed rackmount PoE+ network switch', 165.00, 269.00),
-(18, 4, 'Mesh Access Point Pro', 'Ceiling-mounted business Wi-Fi access point', 82.00, 139.00),
-(19, 4, 'Cat6 Ethernet Patch Pack (10)', '10ft shielded gigabit patch cables', 22.00, 39.00),
-(20, 4, '5G Business Backup Modem', 'Failover LTE/5G cellular router', 140.00, 162.00),
-(21, 5, 'Mechanical Wireless Keyboard', 'Tactile low-profile multi-device keyboard', 48.00, 89.00),
-(22, 5, 'Ergonomic Vertical Mouse', 'Wireless precision mouse for wrist comfort', 24.00, 49.00),
-(23, 5, '1080p Pro Conference Webcam', 'Auto-focus HD webcam with dual mics', 38.00, 75.00),
-(24, 5, 'ANC Office Headset', 'Active noise-cancelling USB-C headset', 62.00, 119.00),
-(25, 5, 'USB-C 11-in-1 Dock', 'Dual HDMI, Ethernet, and 100W PD hub', 42.00, 79.00),
-(26, 6, 'CloudSuite Business (1 Yr)', 'Annual productivity & email license per seat', 45.00, 115.00),
-(27, 6, 'Endpoint Security Pro (1 Yr)', 'Enterprise antivirus & EDR annual license', 22.00, 65.00),
-(28, 6, 'PDF Editor Team License', 'Annual PDF creation & e-signature seat', 35.00, 89.00),
-(29, 6, 'Cloud Backup 2TB Plan', 'Automated encrypted business backup plan', 50.00, 120.00),
-(30, 6, 'ProjectTrack SaaS Seat', 'Annual team task & timeline tracking license', 30.00, 78.00);
+(1, 1, 'ProBook 15 Laptop', '15.6-inch business laptop, 16GB RAM, 512GB SSD', 175000.00, 245000.00),
+(2, 1, 'UltraView 27" 4K Monitor', 'IPS UHD display with USB-C power delivery', 72000.00, 110000.00),
+(3, 1, 'TabSlate Pro 11"', 'Lightweight business tablet with stylus support', 85000.00, 124000.00),
+(4, 1, 'WorkStation Mini PC', 'Compact desktop tower for office deployments', 115000.00, 162000.00),
+(5, 1, 'LaserJet Pro Printer', 'High-speed monochrome duplex office printer', 54000.00, 62000.00),
+(6, 2, 'A4 Premium Copy Paper (Case)', '5000 sheets 80gsm bright white paper', 7800.00, 11500.00),
+(7, 2, 'Executive Gel Pen Pack (24)', 'Smooth-flow black & blue business pens', 3200.00, 6500.00),
+(8, 2, 'Hardcover Ledger Notebook', 'A4 ruled accounting & meeting notebook', 1800.00, 3900.00),
+(9, 2, 'Toner Cartridge Black XL', 'High-yield laser toner for enterprise printers', 17500.00, 19800.00),
+(10, 2, 'Desk Organizer Mesh Set', '6-piece steel mesh stationery organizer', 3800.00, 7900.00),
+(11, 3, 'ErgoMesh Task Chair', 'Breathable lumbar-support office chair', 38000.00, 65000.00),
+(12, 3, 'Motorized Standing Desk', 'Dual-motor height-adjustable 60" desk', 78000.00, 125000.00),
+(13, 3, 'Executive Leather Chair', 'High-back padded conference & executive chair', 58000.00, 95000.00),
+(14, 3, 'Mobile 3-Drawer Pedestal', 'Lockable steel under-desk filing cabinet', 24000.00, 39500.00),
+(15, 3, 'Acoustic Desk Divider', 'Sound-absorbing felt workstation panel', 12500.00, 22000.00),
+(16, 4, 'Wi-Fi 6 Enterprise Router', 'Dual-band high-capacity business router', 30000.00, 52000.00),
+(17, 4, '24-Port Gigabit Switch', 'Managed rackmount PoE+ network switch', 46000.00, 75000.00),
+(18, 4, 'Mesh Access Point Pro', 'Ceiling-mounted business Wi-Fi access point', 22500.00, 38500.00),
+(19, 4, 'Cat6 Ethernet Patch Pack (10)', '10ft shielded gigabit patch cables', 6000.00, 10800.00),
+(20, 4, '5G Business Backup Modem', 'Failover LTE/5G cellular router', 39000.00, 45000.00),
+(21, 5, 'Mechanical Wireless Keyboard', 'Tactile low-profile multi-device keyboard', 13500.00, 24500.00),
+(22, 5, 'Ergonomic Vertical Mouse', 'Wireless precision mouse for wrist comfort', 6500.00, 13500.00),
+(23, 5, '1080p Pro Conference Webcam', 'Auto-focus HD webcam with dual mics', 10500.00, 20500.00),
+(24, 5, 'ANC Office Headset', 'Active noise-cancelling USB-C headset', 17000.00, 32500.00),
+(25, 5, 'USB-C 11-in-1 Dock', 'Dual HDMI, Ethernet, and 100W PD hub', 11500.00, 21500.00),
+(26, 6, 'CloudSuite Business (1 Yr)', 'Annual productivity & email license per seat', 12500.00, 32000.00),
+(27, 6, 'Endpoint Security Pro (1 Yr)', 'Enterprise antivirus & EDR annual license', 6000.00, 18000.00),
+(28, 6, 'PDF Editor Team License', 'Annual PDF creation & e-signature seat', 9500.00, 24500.00),
+(29, 6, 'Cloud Backup 2TB Plan', 'Automated encrypted business backup plan', 14000.00, 33500.00),
+(30, 6, 'ProjectTrack SaaS Seat', 'Annual team task & timeline tracking license', 8500.00, 21500.00);
 
--- 4. 5 Regions
+-- 4. 5 Regions (Pakistan)
 INSERT INTO `regions` (`id`, `name`, `city`) VALUES
-(1, 'Northeast', 'New York'),
-(2, 'West Coast', 'San Francisco'),
-(3, 'Midwest', 'Chicago'),
-(4, 'South', 'Austin'),
-(5, 'New England', 'Boston');
+(1, 'Sindh', 'Karachi'),
+(2, 'Central Punjab', 'Lahore'),
+(3, 'Islamabad Capital', 'Islamabad'),
+(4, 'Northern Punjab', 'Rawalpindi'),
+(5, 'Khyber Pakhtunkhwa', 'Peshawar');
 
--- 5. 50 Customers distributed across the 5 Regions
+-- 5. 50 Customers distributed across the 5 Pakistani Regions
 INSERT INTO `customers` (`id`, `region_id`, `name`, `email`, `phone`, `address`) VALUES
-(1, 1, 'Apex Financial Group', 'procurement@apexfin.com', '212-555-0101', '350 Park Ave, New York, NY'),
-(2, 1, 'Hudson Media Labs', 'ops@hudsonmedia.io', '212-555-0102', '120 Broadway, New York, NY'),
-(3, 1, 'Metro Logistics Corp', 'supply@metrolog.com', '212-555-0103', '45 Wall St, New York, NY'),
-(4, 1, 'Empire Health Partners', 'it@empirehealth.org', '212-555-0104', '88 Lexington Ave, New York, NY'),
-(5, 1, 'Gotham Legal LLP', 'admin@gothamlegal.com', '212-555-0105', '200 Vesey St, New York, NY'),
-(6, 1, 'Beacon Retail Systems', 'buy@beaconretail.com', '212-555-0106', '55 Water St, New York, NY'),
-(7, 1, 'Manhattan Design Co', 'studio@mdesign.com', '212-555-0107', '140 W 57th St, New York, NY'),
-(8, 1, 'EastSide Ventures', 'team@eastsidevc.com', '212-555-0108', '750 3rd Ave, New York, NY'),
-(9, 1, 'Liberty Cloud Tech', 'orders@libertycloud.com', '212-555-0109', '111 8th Ave, New York, NY'),
-(10, 1, 'TriState Consulting', 'finance@tristate.com', '212-555-0110', '250 Greenwich St, New York, NY'),
-(11, 1, 'Broadway Analytics', 'hello@broadwayai.com', '212-555-0111', '1540 Broadway, New York, NY'),
-(12, 1, 'Skyline Architecture', 'office@skylinearch.com', '212-555-0112', '30 Rockefeller Plz, New York, NY'),
+(1, 1, 'Habib Corporate Systems', 'procurement@habibcorp.pk', '021-35680101', 'I.I. Chundrigar Road, Karachi'),
+(2, 1, 'Indus Media Labs', 'ops@indusmedia.pk', '021-34530102', 'Shahrah-e-Faisal, Block 6 PECHS, Karachi'),
+(3, 1, 'PortQasim Logistics Ltd', 'supply@portqasimlog.pk', '021-35870103', 'Clifton Block 5, Karachi'),
+(4, 1, 'Aga Care Health Partners', 'it@agacarehealth.pk', '021-35300104', 'DHA Phase 6, Bukhari Commercial, Karachi'),
+(5, 1, 'Karachi Legal Associates', 'admin@khilegal.pk', '021-32630105', 'Saddar, Abdullah Haroon Road, Karachi'),
+(6, 1, 'Sindh Retail Solutions', 'buy@sindhretail.pk', '021-34980106', 'Gulshan-e-Iqbal Block 13-D, Karachi'),
+(7, 1, 'Clifton Design Studio', 'studio@cliftondesign.pk', '021-35830107', 'Khayaban-e-Ittehad, DHA Phase 2, Karachi'),
+(8, 1, 'Crescent Ventures Pvt', 'team@crescentvc.pk', '021-35060108', 'Korangi Industrial Area Sector 15, Karachi'),
+(9, 1, 'K-Cloud Technologies', 'orders@kcloudtech.pk', '021-34310109', 'Bahadurabad Char Minar Chowrangi, Karachi'),
+(10, 1, 'Jinnah Financial Advisory', 'finance@jinnahfin.pk', '021-35650110', 'M.T. Khan Road, Karachi'),
+(11, 1, 'Karachi Data Analytics', 'hello@khidata.pk', '021-36640111', 'North Nazimabad Block H, Karachi'),
+(12, 1, 'SeaView Architecture', 'office@seaviewarch.pk', '021-35840112', 'SeaView Avenue, DHA Phase 5, Karachi'),
 
-(13, 2, 'Pacific AI Solutions', 'it@pacificai.com', '415-555-0201', '500 Howard St, San Francisco, CA'),
-(14, 2, 'Golden Gate BioTech', 'labs@ggbiotech.com', '415-555-0202', '185 Berry St, San Francisco, CA'),
-(15, 2, 'BayArea FinTech', 'ops@bayfintech.com', '415-555-0203', '101 California St, San Francisco, CA'),
-(16, 2, 'Redwood Software Inc', 'buy@redwoodsoft.com', '415-555-0204', '345 Spear St, San Francisco, CA'),
-(17, 2, 'Sierra Cloud Systems', 'infra@sierracloud.io', '415-555-0205', '525 Market St, San Francisco, CA'),
-(18, 2, 'FogCity Marketing', 'studio@fogcity.co', '415-555-0206', '221 Main St, San Francisco, CA'),
-(19, 2, 'Presidio Security', 'sec@presidiosec.com', '415-555-0207', '1 Letterman Dr, San Francisco, CA'),
-(20, 2, 'Marin Data Works', 'team@marindata.com', '415-555-0208', '400 Montgomery St, San Francisco, CA'),
-(21, 2, 'Vanguard Robotics', 'parts@vanguardbot.com', '415-555-0209', '680 Folsom St, San Francisco, CA'),
-(22, 2, 'Sequoia Digital', 'admin@sequoiadig.com', '415-555-0210', '795 Folsom St, San Francisco, CA'),
-(23, 2, 'NobHill Ventures', 'ops@nobhillvc.com', '415-555-0211', '600 California St, San Francisco, CA'),
+(13, 2, 'Lahore AI Solutions', 'it@lahoreai.pk', '042-35750201', 'MM Alam Road, Gulberg III, Lahore'),
+(14, 2, 'Ravi BioTech Labs', 'labs@ravibiotech.pk', '042-35860202', 'Main Boulevard, Gulberg II, Lahore'),
+(15, 2, 'Punjab FinTech Group', 'ops@punjabfintech.pk', '042-35710203', 'Liberty Market Roundabout, Lahore'),
+(16, 2, 'Arfa Software House', 'buy@arfasoft.pk', '042-35970204', 'Ferozepur Road, Model Town, Lahore'),
+(17, 2, 'Badshahi Cloud Systems', 'infra@badshahicloud.pk', '042-37180205', 'DHA Phase 5, Commercial Broadway, Lahore'),
+(18, 2, 'Zaytoon Digital Agency', 'studio@zaytoondigital.pk', '042-35310206', 'Johar Town Block G-1, Lahore'),
+(19, 2, 'Fortress Cyber Security', 'sec@fortresssec.pk', '042-36620207', 'Cantt, Aziz Bhatti Road, Lahore'),
+(20, 2, 'Chenab Data Works', 'team@chenabdata.pk', '042-37580208', 'Jail Road, Shadman, Lahore'),
+(21, 2, 'PakRobotics Engineering', 'parts@pakrobotics.pk', '042-35150209', 'Quaid-e-Azam Industrial Estate, Kot Lakhpat, Lahore'),
+(22, 2, 'Shalimar Digital Media', 'admin@shalimardig.pk', '042-36360210', 'Mall Road, Charing Cross, Lahore'),
+(23, 2, 'CanalView Ventures', 'ops@canalviewvc.pk', '042-35420211', 'Bahria Town Sector C, Lahore'),
 
-(24, 3, 'Lakefront Manufacturing', 'purchasing@lakefrontmfg.com', '312-555-0301', '233 S Wacker Dr, Chicago, IL'),
-(25, 3, 'WindyCity Insurance', 'it@windyinsure.com', '312-555-0302', '155 N Wacker Dr, Chicago, IL'),
-(26, 3, 'Midwest Freight Lines', 'fleet@mwfreight.com', '312-555-0303', '300 N LaSalle St, Chicago, IL'),
-(27, 3, 'Dearborn Capital', 'admin@dearborncap.com', '312-555-0304', '1 N Dearborn St, Chicago, IL'),
-(28, 3, 'Prairie AgriTech', 'ops@prairieag.com', '312-555-0305', '401 N Michigan Ave, Chicago, IL'),
-(29, 3, 'Loop Healthcare', 'supply@loophealth.org', '312-555-0306', '225 W Wacker Dr, Chicago, IL'),
-(30, 3, 'GreatLakes Retail', 'buy@greatlakes.com', '312-555-0307', '875 N Michigan Ave, Chicago, IL'),
-(31, 3, 'Lincoln Park Legal', 'office@lplegal.com', '312-555-0308', '70 W Madison St, Chicago, IL'),
-(32, 3, 'Heartland Supply Co', 'orders@heartlandsup.com', '312-555-0309', '500 W Monroe St, Chicago, IL'),
-(33, 3, 'Chicago EdTech Group', 'it@chiedtech.edu', '312-555-0310', '200 E Randolph St, Chicago, IL'),
+(24, 3, 'Margalla Manufacturing', 'purchasing@margallamfg.pk', '051-4430301', 'Sector I-9/3 Industrial Area, Islamabad'),
+(25, 3, 'Capital Assurance Group', 'it@capitalinsure.pk', '051-2800302', 'Jinnah Avenue, Blue Area, Islamabad'),
+(26, 3, 'SilkRoute Freight Lines', 'fleet@silkroutefreight.pk', '051-2270303', 'Sector G-9 Markaz, Islamabad'),
+(27, 3, 'Potohar Capital Partners', 'admin@potoharcap.pk', '051-2650304', 'Super Market, F-6 Markaz, Islamabad'),
+(28, 3, 'GreenPak AgriTech', 'ops@greenpakag.pk', '051-2250305', 'Sector F-10 Markaz, Islamabad'),
+(29, 3, 'Shifa Care Diagnostics', 'supply@shifadiag.pk', '051-8460306', 'Sector H-8/4, Islamabad'),
+(30, 3, 'Centaurus Retail Hub', 'buy@centaurusretail.pk', '051-2700307', 'Jinnah Avenue, F-8, Islamabad'),
+(31, 3, 'Islamabad Law Chambers', 'office@isblaw.pk', '051-2820308', 'F-7 Markaz, Jinnah Super, Islamabad'),
+(32, 3, 'Federal Supply Co', 'orders@federalsup.pk', '051-4440309', 'Sector I-10/3, Islamabad'),
+(33, 3, 'PakEdTech Foundation', 'it@pakedtech.edu.pk', '051-9260310', 'Sector H-9/1, Islamabad'),
 
-(34, 4, 'LoneStar Energy Tech', 'it@lonestartech.com', '512-555-0401', '600 Congress Ave, Austin, TX'),
-(35, 4, 'SiliconHills Studio', 'ops@siliconhills.io', '512-555-0402', '301 W 2nd St, Austin, TX'),
-(36, 4, 'Barton Creek Capital', 'admin@bartoncreek.com', '512-555-0403', '401 Congress Ave, Austin, TX'),
-(37, 4, 'Austin MedDevices', 'supply@austinmed.com', '512-555-0404', '816 Congress Ave, Austin, TX'),
-(38, 4, 'Travis Cloud Labs', 'team@traviscloud.com', '512-555-0405', '500 W 2nd St, Austin, TX'),
-(39, 4, 'Bluebonnet Logistics', 'ops@bluebonnetlog.com', '512-555-0406', '100 Congress Ave, Austin, TX'),
-(40, 4, 'RedRiver Software', 'buy@redriversoft.com', '512-555-0407', '701 Brazos St, Austin, TX'),
-(41, 4, 'HillCountry Solar', 'office@hcsolar.com', '512-555-0408', '206 E 9th St, Austin, TX'),
-(42, 4, 'Zilker Analytics', 'hello@zilkerai.com', '512-555-0409', '111 Congress Ave, Austin, TX'),
+(34, 4, 'Soan Energy Tech', 'it@soanenergy.pk', '051-5560401', 'The Mall, Saddar, Rawalpindi'),
+(35, 4, 'Rawal Creative Studio', 'ops@rawalstudio.pk', '051-5700402', 'Chaklala Scheme III, Rawalpindi'),
+(36, 4, 'Bahria Capital Group', 'admin@bahriacap.pk', '051-5730403', 'Bahria Town Phase 7, Rawalpindi'),
+(37, 4, 'Pindi MedDevices', 'supply@pindimed.pk', '051-4840404', 'Murree Road, Shamsabad, Rawalpindi'),
+(38, 4, 'Saddar Cloud Labs', 'team@saddarcloud.pk', '051-5510405', 'Bank Road, Saddar, Rawalpindi'),
+(39, 4, 'GT Road Logistics', 'ops@gtroadlog.pk', '051-4920406', 'Peshawar Road, Westridge, Rawalpindi'),
+(40, 4, 'KhyberSoft Systems', 'buy@khybersoft.pk', '051-4420407', 'Satellite Town Commercial Market, Rawalpindi'),
+(41, 4, 'Potohar Solar Solutions', 'office@potoharsolar.pk', '051-5150408', 'Gulraiz Housing Scheme, Rawalpindi'),
+(42, 4, 'Ayub Park Analytics', 'hello@ayubai.pk', '051-5480409', 'Adiala Road, Rawalpindi'),
 
-(43, 5, 'BeaconHill BioLabs', 'labs@beaconbio.com', '617-555-0501', '100 Federal St, Boston, MA'),
-(44, 5, 'CharlesRiver Health', 'it@charleshealth.org', '617-555-0502', '200 Clarendon St, Boston, MA'),
-(45, 5, 'HarborView Finance', 'ops@harborfin.com', '617-555-0503', '125 High St, Boston, MA'),
-(46, 5, 'Cambridge Quantum', 'buy@cambridgeq.io', '617-555-0504', '1 Main St, Boston, MA'),
-(47, 5, 'BackBay Consulting', 'team@backbaycon.com', '617-555-0505', '800 Boylston St, Boston, MA'),
-(48, 5, 'Commonwealth Ed', 'supply@commoned.edu', '617-555-0506', '50 Milk St, Boston, MA'),
-(49, 5, 'Fenway Media Group', 'studio@fenwaymedia.com', '617-555-0507', '60 State St, Boston, MA'),
-(50, 5, 'NewEngland Robotics', 'parts@nerobotics.com', '617-555-0508', '28 State St, Boston, MA');
+(43, 5, 'Khyber BioLabs', 'labs@khyberbio.pk', '091-5840501', 'University Road, Peshawar'),
+(44, 5, 'Peshawar Health Trust', 'it@peshawarhealth.pk', '091-5810502', 'Hayatabad Phase 5, Peshawar'),
+(45, 5, 'Frontier Finance Corp', 'ops@frontierfin.pk', '091-5270503', 'Saddar Road, Peshawar Cantt'),
+(46, 5, 'Sarhad Tech Solutions', 'buy@sarhadtech.pk', '091-5700504', 'Abdara Road, University Town, Peshawar'),
+(47, 5, 'Gandhara Consulting', 'team@gandharacon.pk', '091-5850505', 'Hayatabad Phase 2, Peshawar'),
+(48, 5, 'Abasin EdTech Group', 'supply@abasined.edu.pk', '091-5610506', 'Jamrud Road, Peshawar'),
+(49, 5, 'BalaHisar Media Group', 'studio@balahisarmedia.pk', '091-2560507', 'Grand Trunk Road, Peshawar'),
+(50, 5, 'NorthWest Robotics', 'parts@nwrobotics.pk', '091-5890508', 'Hayatabad Industrial Estate, Peshawar');
 
 -- ============================================================================
 -- 6. Seed 240 Realistic Sales Transactions + Line Items across the last 8 months
@@ -303,18 +303,18 @@ BEGIN
   DECLARE v_total_cost DECIMAL(12,2);
 
   WHILE i <= 240 DO
-    -- Skew customer selection slightly so Northeast & West Coast have higher volume
-    -- and New England has lower volume (for realistic DSS regional insights)
+    -- Skew customer selection slightly so Sindh (Karachi) & Central Punjab (Lahore) have higher volume
+    -- and Khyber Pakhtunkhwa (Peshawar) has lower volume (for realistic DSS regional insights)
     IF (i % 10) IN (1, 2, 3) THEN
-      SET v_cust_id = 1 + (i % 12);          -- Northeast (1..12)
+      SET v_cust_id = 1 + (i % 12);          -- Sindh / Karachi (1..12)
     ELSEIF (i % 10) IN (4, 5, 6) THEN
-      SET v_cust_id = 13 + (i % 11);         -- West Coast (13..23)
+      SET v_cust_id = 13 + (i % 11);         -- Central Punjab / Lahore (13..23)
     ELSEIF (i % 10) IN (7, 8) THEN
-      SET v_cust_id = 24 + (i % 10);         -- Midwest (24..33)
+      SET v_cust_id = 24 + (i % 10);         -- Islamabad Capital (24..33)
     ELSEIF (i % 10) = 9 THEN
-      SET v_cust_id = 34 + (i % 9);          -- South (34..42)
+      SET v_cust_id = 34 + (i % 9);          -- Northern Punjab / Rawalpindi (34..42)
     ELSE
-      SET v_cust_id = 43 + (i % 8);          -- New England (43..50)
+      SET v_cust_id = 43 + (i % 8);          -- Khyber Pakhtunkhwa / Peshawar (43..50)
     END IF;
 
     SET v_user_id = IF(i % 4 = 0, 2, 1);

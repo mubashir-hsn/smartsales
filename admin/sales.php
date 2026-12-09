@@ -264,20 +264,20 @@ require_once __DIR__ . '/../includes/header.php';
 
     <div class="col-12 col-lg-5">
         <div class="saas-card h-100">
-            <div class="saas-card-body d-flex justify-content-around align-items-center text-center">
-                <div>
-                    <div class="text-muted small">Completed Orders</div>
-                    <div class="fw-bold fs-5 tabular-nums"><?= formatNumber($completedCount) ?></div>
-                </div>
-                <div class="vr"></div>
-                <div>
-                    <div class="text-muted small">Revenue</div>
-                    <div class="fw-bold fs-5 text-primary tabular-nums"><?= formatCurrency($completedRevenue) ?></div>
-                </div>
-                <div class="vr"></div>
-                <div>
-                    <div class="text-muted small">Profit</div>
-                    <div class="fw-bold fs-5 text-success tabular-nums"><?= formatCurrency($completedProfit) ?></div>
+            <div class="saas-card-body d-flex align-items-center">
+                <div class="row g-3 text-center w-100 align-items-center">
+                    <div class="col-12 col-sm-4">
+                        <div class="text-muted small">Completed Orders</div>
+                        <div class="fw-bold fs-6 tabular-nums"><?= formatNumber($completedCount) ?></div>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <div class="text-muted small">Revenue</div>
+                        <div class="fw-bold fs-6 text-primary tabular-nums text-break"><?= formatCurrency($completedRevenue) ?></div>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <div class="text-muted small">Profit</div>
+                        <div class="fw-bold fs-6 text-success tabular-nums text-break"><?= formatCurrency($completedProfit) ?></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -312,13 +312,13 @@ require_once __DIR__ . '/../includes/header.php';
             <tbody>
                 <?php foreach ($sales as $s): ?>
                 <tr>
-                    <td class="fw-semibold tabular-nums">#<?= (int)$s['id'] ?></td>
-                    <td class="tabular-nums"><?= e(date('M d, Y', strtotime($s['sale_date']))) ?></td>
-                    <td class="fw-semibold text-dark"><?= e($s['customer_name']) ?></td>
-                    <td><span class="badge-soft badge-soft-secondary"><?= e($s['region_name']) ?></span></td>
-                    <td class="text-center tabular-nums"><?= (int)$s['total_units'] ?></td>
-                    <td class="text-end tabular-nums fw-semibold text-dark"><?= formatCurrency((float)$s['total_amount']) ?></td>
-                    <td class="text-end tabular-nums text-success"><?= formatCurrency((float)$s['total_profit']) ?></td>
+                    <td class="fw-semibold tabular-nums text-nowrap">#<?= (int)$s['id'] ?></td>
+                    <td class="tabular-nums text-nowrap"><?= e(date('M d, Y', strtotime($s['sale_date']))) ?></td>
+                    <td class="fw-semibold text-dark text-truncate" style="max-width: 210px;" title="<?= e($s['customer_name']) ?>"><?= e($s['customer_name']) ?></td>
+                    <td class="text-nowrap"><span class="badge-soft badge-soft-secondary"><?= e($s['region_name']) ?></span></td>
+                    <td class="text-center tabular-nums text-nowrap"><?= (int)$s['total_units'] ?></td>
+                    <td class="text-end tabular-nums fw-semibold text-dark text-nowrap"><?= formatCurrency((float)$s['total_amount']) ?></td>
+                    <td class="text-end tabular-nums text-success text-nowrap"><?= formatCurrency((float)$s['total_profit']) ?></td>
                     <td>
                         <?php if ($s['status'] === 'completed'): ?>
                             <span class="badge-soft badge-soft-success">Completed</span>
@@ -401,10 +401,10 @@ require_once __DIR__ . '/../includes/header.php';
                     <table class="table table-sm align-middle mb-0" id="saleItemsTable">
                         <thead class="table-light">
                             <tr>
-                                <th>Product</th>
-                                <th style="width: 110px;">Unit Price</th>
-                                <th style="width: 95px;">Qty</th>
-                                <th style="width: 120px;" class="text-end">Subtotal</th>
+                                <th style="min-width: 200px;">Product</th>
+                                <th style="width: 130px;" class="text-nowrap">Unit Price</th>
+                                <th style="width: 85px;">Qty</th>
+                                <th style="width: 140px;" class="text-end text-nowrap">Subtotal</th>
                                 <th style="width: 44px;"></th>
                             </tr>
                         </thead>
@@ -412,9 +412,9 @@ require_once __DIR__ . '/../includes/header.php';
                     </table>
                 </div>
 
-                <div class="d-flex justify-content-end align-items-center mt-3 gap-3">
+                <div class="d-flex flex-wrap justify-content-end align-items-center mt-3 gap-3">
                     <span class="text-muted fw-semibold">Total Amount:</span>
-                    <span class="fs-4 fw-bold text-primary tabular-nums" id="saleGrandTotal">$0.00</span>
+                    <span class="fs-4 fw-bold text-primary tabular-nums text-nowrap" id="saleGrandTotal">Rs. 0</span>
                 </div>
             </div>
             <div class="modal-footer">
@@ -448,13 +448,17 @@ require_once __DIR__ . '/../includes/header.php';
 <script>
 const CATALOG_PRODUCTS = <?= json_encode($products, JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
+function formatPKR(amount) {
+    return 'Rs. ' + Math.round(Number(amount) || 0).toLocaleString('en-US');
+}
+
 function addSaleRow() {
     const tbody = document.getElementById('saleItemsBody');
     const tr = document.createElement('tr');
 
     let optionsHtml = '<option value="">Select product...</option>';
     CATALOG_PRODUCTS.forEach(p => {
-        optionsHtml += `<option value="${p.id}" data-price="${p.selling_price}">${escapeHtml(p.name)} ($${parseFloat(p.selling_price).toFixed(2)})</option>`;
+        optionsHtml += `<option value="${p.id}" data-price="${p.selling_price}">${escapeHtml(p.name)} (${formatPKR(p.selling_price)})</option>`;
     });
 
     tr.innerHTML = `
@@ -463,11 +467,11 @@ function addSaleRow() {
                 ${optionsHtml}
             </select>
         </td>
-        <td class="tabular-nums text-muted unit-price">$0.00</td>
+        <td class="tabular-nums text-muted text-nowrap unit-price">Rs. 0</td>
         <td>
             <input type="number" name="quantity[]" class="form-control form-control-sm qty-input" min="1" value="1" required oninput="recalcSaleTotals()">
         </td>
-        <td class="text-end fw-semibold tabular-nums line-subtotal">$0.00</td>
+        <td class="text-end fw-semibold tabular-nums text-nowrap line-subtotal">Rs. 0</td>
         <td class="text-center">
             <button type="button" class="btn btn-sm btn-link text-danger p-0" onclick="removeSaleRow(this)" title="Remove">
                 <i class="fa-solid fa-xmark"></i>
@@ -496,11 +500,11 @@ function recalcSaleTotals() {
         const qty = Math.max(0, parseInt(qtyInput.value || '0', 10));
         const sub = price * qty;
 
-        tr.querySelector('.unit-price').textContent = '$' + price.toFixed(2);
-        tr.querySelector('.line-subtotal').textContent = '$' + sub.toFixed(2);
+        tr.querySelector('.unit-price').textContent = formatPKR(price);
+        tr.querySelector('.line-subtotal').textContent = formatPKR(sub);
         grandTotal += sub;
     });
-    document.getElementById('saleGrandTotal').textContent = '$' + grandTotal.toFixed(2);
+    document.getElementById('saleGrandTotal').textContent = formatPKR(grandTotal);
 }
 
 function viewSaleDetails(saleId) {
@@ -531,11 +535,11 @@ function viewSaleDetails(saleId) {
                             <div class="fw-semibold">${escapeHtml(item.product_name)}</div>
                             <div class="text-muted small">${escapeHtml(item.category_name)}</div>
                         </td>
-                        <td class="text-center tabular-nums">${item.quantity}</td>
-                        <td class="text-end tabular-nums">$${parseFloat(item.cost_price).toFixed(2)}</td>
-                        <td class="text-end tabular-nums">$${parseFloat(item.selling_price).toFixed(2)}</td>
-                        <td class="text-end tabular-nums fw-semibold">$${parseFloat(item.subtotal).toFixed(2)}</td>
-                        <td class="text-end tabular-nums text-success">$${lineProfit.toFixed(2)}</td>
+                        <td class="text-center tabular-nums text-nowrap">${item.quantity}</td>
+                        <td class="text-end tabular-nums text-nowrap">${formatPKR(item.cost_price)}</td>
+                        <td class="text-end tabular-nums text-nowrap">${formatPKR(item.selling_price)}</td>
+                        <td class="text-end tabular-nums fw-semibold text-nowrap">${formatPKR(item.subtotal)}</td>
+                        <td class="text-end tabular-nums text-success text-nowrap">${formatPKR(lineProfit)}</td>
                     </tr>
                 `;
             });
@@ -574,10 +578,10 @@ function viewSaleDetails(saleId) {
                         <tbody>${rows}</tbody>
                     </table>
                 </div>
-                <div class="d-flex justify-content-end gap-4 border-top pt-3 mt-2">
-                    <div><span class="text-muted small">Total Cost:</span> <strong class="tabular-nums">$${parseFloat(s.total_cost).toFixed(2)}</strong></div>
-                    <div><span class="text-muted small">Total Revenue:</span> <strong class="text-primary tabular-nums">$${parseFloat(s.total_amount).toFixed(2)}</strong></div>
-                    <div><span class="text-muted small">Profit (${margin}%):</span> <strong class="text-success tabular-nums">$${parseFloat(s.total_profit).toFixed(2)}</strong></div>
+                <div class="d-flex flex-wrap justify-content-end gap-3 gap-md-4 border-top pt-3 mt-2">
+                    <div><span class="text-muted small">Total Cost:</span> <strong class="tabular-nums text-nowrap">${formatPKR(s.total_cost)}</strong></div>
+                    <div><span class="text-muted small">Total Revenue:</span> <strong class="text-primary tabular-nums text-nowrap">${formatPKR(s.total_amount)}</strong></div>
+                    <div><span class="text-muted small">Profit (${margin}%):</span> <strong class="text-success tabular-nums text-nowrap">${formatPKR(s.total_profit)}</strong></div>
                 </div>
             `;
         })

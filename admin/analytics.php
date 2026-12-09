@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function () {
         options: {
             responsive: true,
             scales: {
-                y: { beginAtZero: true, ticks: { callback: v => '$' + v.toLocaleString() } }
+                y: { beginAtZero: true, ticks: { callback: v => 'Rs. ' + v.toLocaleString() } }
             }
         }
     });
@@ -353,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function () {
             responsive: true,
             plugins: { legend: { display: false } },
             scales: {
-                x: { beginAtZero: true, ticks: { callback: v => '$' + v.toLocaleString() } }
+                x: { beginAtZero: true, ticks: { callback: v => 'Rs. ' + v.toLocaleString() } }
             }
         }
     });
