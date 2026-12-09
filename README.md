@@ -40,7 +40,7 @@ All completed-sales analytics exclude `status = 'cancelled'` orders:
 
 ---
 
-## 4. Presentation Explanation (Easy English)
+## 4. Presentation Explanation
 
 - **What is SmartSales?**
   SmartSales is a web-based **Sales Decision Support System (DSS)** built in Core PHP and MySQL. Instead of just storing sales receipts, it turns raw transactions into clear charts, forecasts, and business advice.
