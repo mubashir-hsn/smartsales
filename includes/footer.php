@@ -7,7 +7,6 @@
 
         <footer class="app-footer no-print">
             <span>&copy; <?= date('Y') ?> <strong>SmartSales</strong> &mdash; Sales Analytics &amp; Decision Support System</span>
-            <span>Core PHP &bull; MySQL &bull; Bootstrap 5 &bull; Chart.js</span>
         </footer>
     </div><!-- /.app-main -->
 </div><!-- /.app-wrapper -->
