@@ -128,8 +128,8 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="kpi-icon green"><i class="fa-solid fa-award"></i></div>
             </div>
             <div class="kpi-value" style="font-size: 1.25rem;"><?= e($bestRegion['name'] ?? '—') ?></div>
-            <div class="kpi-meta tabular-nums">
-                <?= e($bestRegion['city'] ?? '') ?> &bull; <?= formatCurrency((float)($bestRegion['revenue'] ?? 0)) ?>
+            <div class="kpi-meta tabular-nums" title="<?= e(formatCurrency((float)($bestRegion['revenue'] ?? 0))) ?>">
+                <?= e($bestRegion['city'] ?? '') ?> &bull; <?= formatCurrencyCompact((float)($bestRegion['revenue'] ?? 0)) ?>
             </div>
         </div>
     </div>
@@ -141,8 +141,8 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="kpi-icon rose"><i class="fa-solid fa-triangle-exclamation"></i></div>
             </div>
             <div class="kpi-value" style="font-size: 1.25rem;"><?= e($lowRegion['name'] ?? '—') ?></div>
-            <div class="kpi-meta tabular-nums">
-                <?= e($lowRegion['city'] ?? '') ?> &bull; <?= formatCurrency((float)($lowRegion['revenue'] ?? 0)) ?>
+            <div class="kpi-meta tabular-nums" title="<?= e(formatCurrency((float)($lowRegion['revenue'] ?? 0))) ?>">
+                <?= e($lowRegion['city'] ?? '') ?> &bull; <?= formatCurrencyCompact((float)($lowRegion['revenue'] ?? 0)) ?>
             </div>
         </div>
     </div>
@@ -151,9 +151,9 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="kpi-card">
             <div class="kpi-top">
                 <span class="kpi-label">Regional Revenue</span>
-                <div class="kpi-icon blue"><i class="fa-solid fa-dollar-sign"></i></div>
+                <div class="kpi-icon blue"><i class="fa-solid fa-wallet"></i></div>
             </div>
-            <div class="kpi-value tabular-nums"><?= formatCurrency($totalRegionalRevenue) ?></div>
+            <div class="kpi-value tabular-nums" title="<?= e(formatCurrency($totalRegionalRevenue)) ?>"><?= formatCurrencyCompact($totalRegionalRevenue) ?></div>
             <div class="kpi-meta">Across <?= count($regions) ?> active regions</div>
         </div>
     </div>
@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded', function () {
         options: {
             responsive: true,
             scales: {
-                y: { beginAtZero: true, ticks: { callback: v => 'Rs. ' + v.toLocaleString() } }
+                y: { beginAtZero: true, ticks: { callback: v => formatChartPKR(v) } }
             }
         }
     });

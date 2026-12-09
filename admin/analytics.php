@@ -125,7 +125,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <span class="kpi-label">Period Revenue</span>
                 <div class="kpi-icon blue"><i class="fa-solid fa-chart-line"></i></div>
             </div>
-            <div class="kpi-value tabular-nums"><?= formatCurrency($totalRevenue) ?></div>
+            <div class="kpi-value tabular-nums" title="<?= e(formatCurrency($totalRevenue)) ?>"><?= formatCurrencyCompact($totalRevenue) ?></div>
             <div class="kpi-meta"><?= formatNumber($totalOrders) ?> completed orders</div>
         </div>
     </div>
@@ -135,7 +135,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <span class="kpi-label">Period Cost</span>
                 <div class="kpi-icon amber"><i class="fa-solid fa-coins"></i></div>
             </div>
-            <div class="kpi-value tabular-nums"><?= formatCurrency($totalCost) ?></div>
+            <div class="kpi-value tabular-nums" title="<?= e(formatCurrency($totalCost)) ?>"><?= formatCurrencyCompact($totalCost) ?></div>
             <div class="kpi-meta">Cost of goods sold</div>
         </div>
     </div>
@@ -143,9 +143,9 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="kpi-card">
             <div class="kpi-top">
                 <span class="kpi-label">Period Profit</span>
-                <div class="kpi-icon green"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div class="kpi-icon green"><i class="fa-solid fa-coins"></i></div>
             </div>
-            <div class="kpi-value tabular-nums"><?= formatCurrency($totalProfit) ?></div>
+            <div class="kpi-value tabular-nums" title="<?= e(formatCurrency($totalProfit)) ?>"><?= formatCurrencyCompact($totalProfit) ?></div>
             <div class="kpi-meta">Margin: <strong><?= formatPercent($profitMargin) ?></strong></div>
         </div>
     </div>
@@ -156,7 +156,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="kpi-icon sky"><i class="fa-solid fa-tags"></i></div>
             </div>
             <div class="kpi-value" style="font-size: 1.25rem;"><?= e($categoryPerf[0]['category_name'] ?? '—') ?></div>
-            <div class="kpi-meta tabular-nums"><?= formatCurrency((float)($categoryPerf[0]['revenue'] ?? 0)) ?> revenue</div>
+            <div class="kpi-meta tabular-nums" title="<?= e(formatCurrency((float)($categoryPerf[0]['revenue'] ?? 0))) ?>"><?= formatCurrencyCompact((float)($categoryPerf[0]['revenue'] ?? 0)) ?> revenue</div>
         </div>
     </div>
 </div>
@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function () {
         options: {
             responsive: true,
             scales: {
-                y: { beginAtZero: true, ticks: { callback: v => 'Rs. ' + v.toLocaleString() } }
+                y: { beginAtZero: true, ticks: { callback: v => formatChartPKR(v) } }
             }
         }
     });
@@ -353,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function () {
             responsive: true,
             plugins: { legend: { display: false } },
             scales: {
-                x: { beginAtZero: true, ticks: { callback: v => 'Rs. ' + v.toLocaleString() } }
+                x: { beginAtZero: true, ticks: { callback: v => formatChartPKR(v) } }
             }
         }
     });

@@ -203,10 +203,10 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="kpi-card">
             <div class="kpi-top">
                 <span class="kpi-label">Total Revenue</span>
-                <div class="kpi-icon blue"><i class="fa-solid fa-dollar-sign"></i></div>
+                <div class="kpi-icon blue"><i class="fa-solid fa-wallet"></i></div>
             </div>
-            <div class="kpi-value tabular-nums"><?= formatCurrency($totalRevenue) ?></div>
-            <div class="kpi-meta">Avg. order: <?= formatCurrency($avgOrderVal) ?></div>
+            <div class="kpi-value tabular-nums" title="<?= e(formatCurrency($totalRevenue)) ?>"><?= formatCurrencyCompact($totalRevenue) ?></div>
+            <div class="kpi-meta" title="<?= e(formatCurrency($avgOrderVal)) ?>">Avg. order: <?= formatCurrencyCompact($avgOrderVal) ?></div>
         </div>
     </div>
 
@@ -214,9 +214,9 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="kpi-card">
             <div class="kpi-top">
                 <span class="kpi-label">Total Profit</span>
-                <div class="kpi-icon green"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div class="kpi-icon green"><i class="fa-solid fa-coins"></i></div>
             </div>
-            <div class="kpi-value tabular-nums"><?= formatCurrency($totalProfit) ?></div>
+            <div class="kpi-value tabular-nums" title="<?= e(formatCurrency($totalProfit)) ?>"><?= formatCurrencyCompact($totalProfit) ?></div>
             <div class="kpi-meta">Profit Margin: <strong><?= formatPercent($profitMargin) ?></strong></div>
         </div>
     </div>
@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', function () {
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: { callback: v => 'Rs. ' + v.toLocaleString() }
+                    ticks: { callback: v => formatChartPKR(v) }
                 }
             }
         }
@@ -451,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function () {
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: { callback: v => 'Rs. ' + v.toLocaleString() }
+                    ticks: { callback: v => formatChartPKR(v) }
                 }
             }
         }

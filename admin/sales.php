@@ -272,11 +272,11 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                     <div class="col-12 col-sm-4">
                         <div class="text-muted small">Revenue</div>
-                        <div class="fw-bold fs-6 text-primary tabular-nums text-break"><?= formatCurrency($completedRevenue) ?></div>
+                        <div class="fw-bold fs-6 text-primary tabular-nums" title="<?= e(formatCurrency($completedRevenue)) ?>"><?= formatCurrencyCompact($completedRevenue) ?></div>
                     </div>
                     <div class="col-12 col-sm-4">
                         <div class="text-muted small">Profit</div>
-                        <div class="fw-bold fs-6 text-success tabular-nums text-break"><?= formatCurrency($completedProfit) ?></div>
+                        <div class="fw-bold fs-6 text-success tabular-nums" title="<?= e(formatCurrency($completedProfit)) ?>"><?= formatCurrencyCompact($completedProfit) ?></div>
                     </div>
                 </div>
             </div>

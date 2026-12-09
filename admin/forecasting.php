@@ -112,7 +112,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <span class="kpi-label">Forecasted Revenue</span>
                 <div class="kpi-icon blue"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
             </div>
-            <div class="kpi-value tabular-nums text-primary"><?= formatCurrency($forecastRevenue) ?></div>
+            <div class="kpi-value tabular-nums text-primary" title="<?= e(formatCurrency($forecastRevenue)) ?>"><?= formatCurrencyCompact($forecastRevenue) ?></div>
             <div class="kpi-meta">Estimate for <strong><?= e($nextMonthLabel) ?></strong></div>
         </div>
     </div>
@@ -121,9 +121,9 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="kpi-card">
             <div class="kpi-top">
                 <span class="kpi-label">Forecasted Profit</span>
-                <div class="kpi-icon green"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div class="kpi-icon green"><i class="fa-solid fa-coins"></i></div>
             </div>
-            <div class="kpi-value tabular-nums"><?= formatCurrency($forecastProfit) ?></div>
+            <div class="kpi-value tabular-nums" title="<?= e(formatCurrency($forecastProfit)) ?>"><?= formatCurrencyCompact($forecastProfit) ?></div>
             <div class="kpi-meta">Based on <?= count($usedMonths) ?>-month average</div>
         </div>
     </div>
@@ -134,7 +134,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <span class="kpi-label">Last Month Actual</span>
                 <div class="kpi-icon sky"><i class="fa-regular fa-calendar-check"></i></div>
             </div>
-            <div class="kpi-value tabular-nums"><?= formatCurrency($lastMonthRevenue) ?></div>
+            <div class="kpi-value tabular-nums" title="<?= e(formatCurrency($lastMonthRevenue)) ?>"><?= formatCurrencyCompact($lastMonthRevenue) ?></div>
             <div class="kpi-meta"><?= e($lastMonthLabel) ?></div>
         </div>
     </div>
@@ -150,7 +150,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="kpi-value tabular-nums <?= $diffAmount >= 0 ? 'text-success' : 'text-danger' ?>">
                 <?= ($diffAmount >= 0 ? '+' : '') . formatPercent($diffPercent) ?>
             </div>
-            <div class="kpi-meta tabular-nums"><?= ($diffAmount >= 0 ? '+' : '') . formatCurrency($diffAmount) ?> vs. <?= e($lastMonthLabel) ?></div>
+            <div class="kpi-meta tabular-nums" title="<?= e(($diffAmount >= 0 ? '+' : '') . formatCurrency($diffAmount)) ?>"><?= ($diffAmount >= 0 ? '+' : '') . formatCurrencyCompact($diffAmount) ?> vs. <?= e($lastMonthLabel) ?></div>
         </div>
     </div>
 </div>
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: { callback: v => 'Rs. ' + v.toLocaleString() }
+                    ticks: { callback: v => formatChartPKR(v) }
                 }
             }
         }

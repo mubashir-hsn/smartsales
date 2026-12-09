@@ -6,6 +6,7 @@
 $pageTitle = $pageTitle ?? 'Dashboard';
 $pageDescription = $pageDescription ?? '';
 $breadcrumbs = $breadcrumbs ?? [['label' => 'Dashboard', 'url' => '']];
+$pageSlug = basename($_SERVER['PHP_SELF'], '.php');
 
 $userName = $_SESSION['user_name'] ?? 'Admin User';
 $userRole = $_SESSION['user_role'] ?? 'admin';
@@ -32,8 +33,19 @@ $flash = getFlash();
 
     <!-- SmartSales Custom SaaS Theme -->
     <link href="<?= e(baseUrl('assets/css/style.css')) ?>" rel="stylesheet">
+    <script>
+    window.formatChartPKR = function (v) {
+        const num = Number(v) || 0;
+        const abs = Math.abs(num);
+        const prefix = num < 0 ? '-Rs. ' : 'Rs. ';
+        if (abs >= 1e9) return prefix + (abs / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+        if (abs >= 1e6) return prefix + (abs / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+        if (abs >= 1e3) return prefix + (abs / 1e3).toFixed(0) + 'K';
+        return prefix + abs.toLocaleString();
+    };
+    </script>
 </head>
-<body>
+<body data-page="<?= e($pageSlug) ?>">
 <div class="app-wrapper">
     <?php require __DIR__ . '/sidebar.php'; ?>
 
