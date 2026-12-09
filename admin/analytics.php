@@ -307,56 +307,72 @@ document.addEventListener('DOMContentLoaded', function () {
     const mRevenue = <?= json_encode(array_map('floatval', array_column($monthlyTrends, 'revenue'))) ?>;
     const mProfit  = <?= json_encode(array_map('floatval', array_column($monthlyTrends, 'profit'))) ?>;
 
-    new Chart(document.getElementById('analyticsMonthlyChart'), {
-        type: 'bar',
-        data: {
-            labels: mLabels,
-            datasets: [
-                {
-                    label: 'Revenue ($)',
-                    data: mRevenue,
-                    backgroundColor: 'rgba(37, 99, 235, 0.85)',
-                    borderRadius: 5
-                },
-                {
-                    label: 'Profit ($)',
-                    data: mProfit,
-                    backgroundColor: 'rgba(16, 185, 129, 0.85)',
-                    borderRadius: 5
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: { beginAtZero: true, ticks: { callback: v => formatChartPKR(v) } }
-            }
-        }
-    });
-
     const cLabels  = <?= json_encode(array_column($categoryPerf, 'category_name')) ?>;
     const cRevenue = <?= json_encode(array_map('floatval', array_column($categoryPerf, 'revenue'))) ?>;
 
-    new Chart(document.getElementById('analyticsCategoryChart'), {
-        type: 'bar',
-        data: {
-            labels: cLabels,
-            datasets: [{
-                label: 'Category Revenue ($)',
-                data: cRevenue,
-                backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#0ea5e9', '#8b5cf6', '#64748b'],
-                borderRadius: 5
-            }]
-        },
-        options: {
-            indexAxis: 'y',
-            responsive: true,
-            plugins: { legend: { display: false } },
-            scales: {
-                x: { beginAtZero: true, ticks: { callback: v => formatChartPKR(v) } }
+    let monthlyChart, categoryChart;
+
+    function renderAnalyticsCharts() {
+        const t = getChartTheme();
+        if (monthlyChart) monthlyChart.destroy();
+        if (categoryChart) categoryChart.destroy();
+
+        monthlyChart = new Chart(document.getElementById('analyticsMonthlyChart'), {
+            type: 'bar',
+            data: {
+                labels: mLabels,
+                datasets: [
+                    {
+                        label: 'Revenue (PKR)',
+                        data: mRevenue,
+                        backgroundColor: t.c1,
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'Profit (PKR)',
+                        data: mProfit,
+                        backgroundColor: t.c2,
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: t.textMuted } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: t.textMuted } },
+                    y: { beginAtZero: true, grid: { color: t.grid }, ticks: { color: t.textMuted, callback: v => formatChartPKR(v) } }
+                }
             }
-        }
-    });
+        });
+
+        categoryChart = new Chart(document.getElementById('analyticsCategoryChart'), {
+            type: 'bar',
+            data: {
+                labels: cLabels,
+                datasets: [{
+                    label: 'Category Revenue (PKR)',
+                    data: cRevenue,
+                    backgroundColor: [t.c1, t.c2, t.c3, t.c4, t.c5, t.c1],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, grid: { color: t.grid }, ticks: { color: t.textMuted, callback: v => formatChartPKR(v) } },
+                    y: { grid: { display: false }, ticks: { color: t.textMuted } }
+                }
+            }
+        });
+    }
+
+    renderAnalyticsCharts();
+    window.addEventListener('ss:themechange', renderAnalyticsCharts);
 });
 </script>
 

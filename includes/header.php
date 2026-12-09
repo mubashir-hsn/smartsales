@@ -19,6 +19,18 @@ $flash = getFlash();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?> | <?= e(APP_NAME) ?></title>
+    <script>
+    (function () {
+        const saved = localStorage.getItem('ss_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+    })();
+    </script>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,6 +55,23 @@ $flash = getFlash();
         if (abs >= 1e3) return prefix + (abs / 1e3).toFixed(0) + 'K';
         return prefix + abs.toLocaleString();
     };
+    window.getChartTheme = function () {
+        const cs = getComputedStyle(document.documentElement);
+        const get = (name) => cs.getPropertyValue(name).trim();
+        return {
+            c1: get('--chart-1'),
+            c2: get('--chart-2'),
+            c3: get('--chart-3'),
+            c4: get('--chart-4'),
+            c5: get('--chart-5'),
+            grid: get('--grid'),
+            textMuted: get('--text-muted'),
+            text: get('--text'),
+            surface: get('--surface'),
+            border: get('--border'),
+            success: get('--success')
+        };
+    };
     </script>
 </head>
 <body data-page="<?= e($pageSlug) ?>">
@@ -63,6 +92,10 @@ $flash = getFlash();
             </div>
 
             <div class="topbar-right">
+                <button type="button" class="btn-theme-toggle" id="themeToggleBtn" aria-label="Toggle Light/Dark theme" title="Switch Light / Dark mode">
+                    <i class="fa-regular fa-moon" id="themeToggleIcon"></i>
+                    <span class="d-none d-md-inline" id="themeToggleLabel">Dark</span>
+                </button>
                 <div class="user-pill">
                     <div class="user-avatar"><?= e($userInitials) ?></div>
                     <div class="user-meta d-none d-sm-block">

@@ -211,6 +211,14 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $recommendations = $stmt->fetchAll();
 
+// Pagination
+$perPage = 6;
+$totalRecs = count($recommendations);
+$totalPages = max(1, (int)ceil($totalRecs / $perPage));
+$currentPage = max(1, min($totalPages, (int)($_GET['page'] ?? 1)));
+$offset = ($currentPage - 1) * $perPage;
+$pagedRecommendations = array_slice($recommendations, $offset, $perPage);
+
 // Count by priority
 $counts = ['high' => 0, 'medium' => 0, 'low' => 0];
 foreach ($pdo->query('SELECT priority, COUNT(*) AS cnt FROM recommendations GROUP BY priority')->fetchAll() as $c) {
@@ -285,7 +293,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Recommendations List -->
 <div class="row g-3">
-    <?php if (empty($recommendations)): ?>
+    <?php if (empty($pagedRecommendations)): ?>
         <div class="col-12">
             <div class="saas-card">
                 <div class="saas-card-body text-center py-5 text-muted">
@@ -294,22 +302,19 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
     <?php else: ?>
-        <?php foreach ($recommendations as $rec):
+        <?php foreach ($pagedRecommendations as $rec):
             $badgeClass = $rec['priority'] === 'high'
                 ? 'badge-soft-danger'
                 : ($rec['priority'] === 'medium' ? 'badge-soft-warning' : 'badge-soft-success');
-            $borderColor = $rec['priority'] === 'high'
-                ? '#ef4444'
-                : ($rec['priority'] === 'medium' ? '#f59e0b' : '#10b981');
         ?>
         <div class="col-12 col-lg-6">
-            <div class="saas-card h-100" style="border-left: 4px solid <?= $borderColor ?>;">
+            <div class="saas-card h-100">
                 <div class="saas-card-body">
                     <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                        <h3 class="h6 fw-bold text-dark mb-0"><?= e($rec['title']) ?></h3>
-                        <span class="badge-soft <?= $badgeClass ?> text-uppercase"><?= e($rec['priority']) ?></span>
+                        <h3 class="h6 fw-semibold text-dark mb-0"><?= e($rec['title']) ?></h3>
+                        <span class="badge-soft <?= $badgeClass ?>"><?= e(ucfirst($rec['priority'])) ?></span>
                     </div>
-                    <p class="text-secondary small mb-3"><?= e($rec['description']) ?></p>
+                    <p class="text-muted small mb-3"><?= e($rec['description']) ?></p>
                     <div class="d-flex justify-content-between align-items-center text-muted" style="font-size: 0.75rem;">
                         <span><i class="fa-regular fa-calendar me-1"></i>Generated: <?= e(date('M d, Y', strtotime($rec['generated_date']))) ?></span>
                         <span>Rule: <code><?= e($rec['rule_key']) ?></code></span>
@@ -320,5 +325,28 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endforeach; ?>
     <?php endif; ?>
 </div>
+
+<?php if ($totalPages > 1): ?>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
+    <span class="text-muted small">
+        Showing <?= $offset + 1 ?>–<?= min($offset + $perPage, $totalRecs) ?> of <?= $totalRecs ?> recommendations
+    </span>
+    <nav aria-label="Recommendations pagination">
+        <ul class="pagination pagination-sm mb-0">
+            <li class="page-item <?= $currentPage <= 1 ? 'disabled' : '' ?>">
+                <a class="page-link" href="?priority=<?= urlencode($priorityFilter) ?>&page=<?= $currentPage - 1 ?>">Prev</a>
+            </li>
+            <?php for ($p = 1; $p <= $totalPages; $p++): ?>
+                <li class="page-item <?= $p === $currentPage ? 'active' : '' ?>">
+                    <a class="page-link" href="?priority=<?= urlencode($priorityFilter) ?>&page=<?= $p ?>"><?= $p ?></a>
+                </li>
+            <?php endfor; ?>
+            <li class="page-item <?= $currentPage >= $totalPages ? 'disabled' : '' ?>">
+                <a class="page-link" href="?priority=<?= urlencode($priorityFilter) ?>&page=<?= $currentPage + 1 ?>">Next</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+<?php endif; ?>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

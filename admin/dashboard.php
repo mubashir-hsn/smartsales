@@ -250,7 +250,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="saas-card h-100">
             <div class="saas-card-header">
                 <h2 class="saas-card-title">Monthly Revenue Trend</h2>
-                <span class="badge badge-soft badge-soft-primary">Revenue ($)</span>
+                <span class="badge badge-soft badge-soft-primary">Revenue (PKR)</span>
             </div>
             <div class="saas-card-body">
                 <canvas id="monthlyRevenueChart" height="140"></canvas>
@@ -262,7 +262,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="saas-card h-100">
             <div class="saas-card-header">
                 <h2 class="saas-card-title">Monthly Profit Trend</h2>
-                <span class="badge badge-soft badge-soft-success">Profit ($)</span>
+                <span class="badge badge-soft badge-soft-success">Profit (PKR)</span>
             </div>
             <div class="saas-card-body">
                 <canvas id="monthlyProfitChart" height="140"></canvas>
@@ -405,77 +405,100 @@ document.addEventListener('DOMContentLoaded', function () {
     const regionLabels  = <?= json_encode(array_column($regionData, 'region_name')) ?>;
     const regionRevenue = <?= json_encode(array_map('floatval', array_column($regionData, 'revenue'))) ?>;
 
-    // 1. Monthly Revenue Chart
-    new Chart(document.getElementById('monthlyRevenueChart'), {
-        type: 'bar',
-        data: {
-            labels: monthLabels,
-            datasets: [{
-                label: 'Revenue ($)',
-                data: monthRevenue,
-                backgroundColor: 'rgba(37, 99, 235, 0.85)',
-                borderRadius: 6,
-                maxBarThickness: 42
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: { legend: { display: false } },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: { callback: v => formatChartPKR(v) }
+    let revChart, profitChart, regionChart;
+
+    function renderDashboardCharts() {
+        const t = getChartTheme();
+        if (revChart) revChart.destroy();
+        if (profitChart) profitChart.destroy();
+        if (regionChart) regionChart.destroy();
+
+        revChart = new Chart(document.getElementById('monthlyRevenueChart'), {
+            type: 'bar',
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: 'Revenue (PKR)',
+                    data: monthRevenue,
+                    backgroundColor: t.c1,
+                    borderRadius: 6,
+                    maxBarThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: t.textMuted }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: t.grid },
+                        ticks: { color: t.textMuted, callback: v => formatChartPKR(v) }
+                    }
                 }
             }
-        }
-    });
+        });
 
-    // 2. Monthly Profit Chart
-    new Chart(document.getElementById('monthlyProfitChart'), {
-        type: 'line',
-        data: {
-            labels: monthLabels,
-            datasets: [{
-                label: 'Profit ($)',
-                data: monthProfit,
-                borderColor: '#10b981',
-                backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                fill: true,
-                tension: 0.35,
-                pointRadius: 4
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: { legend: { display: false } },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: { callback: v => formatChartPKR(v) }
+        profitChart = new Chart(document.getElementById('monthlyProfitChart'), {
+            type: 'line',
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: 'Profit (PKR)',
+                    data: monthProfit,
+                    borderColor: t.c2,
+                    backgroundColor: 'color-mix(in srgb, ' + t.c2 + ' 14%, transparent)',
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 4,
+                    pointBackgroundColor: t.c2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: t.textMuted }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: t.grid },
+                        ticks: { color: t.textMuted, callback: v => formatChartPKR(v) }
+                    }
                 }
             }
-        }
-    });
+        });
 
-    // 3. Sales by Region Doughnut
-    new Chart(document.getElementById('regionDoughnutChart'), {
-        type: 'doughnut',
-        data: {
-            labels: regionLabels,
-            datasets: [{
-                data: regionRevenue,
-                backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#0ea5e9', '#8b5cf6'],
-                borderWidth: 0
-            }]
-        },
-        options: {
-            responsive: true,
-            cutout: '65%',
-            plugins: {
-                legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
+        regionChart = new Chart(document.getElementById('regionDoughnutChart'), {
+            type: 'doughnut',
+            data: {
+                labels: regionLabels,
+                datasets: [{
+                    data: regionRevenue,
+                    backgroundColor: [t.c1, t.c2, t.c3, t.c4, t.c5],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: t.textMuted, boxWidth: 12, padding: 14 }
+                    }
+                }
             }
-        }
-    });
+        });
+    }
+
+    renderDashboardCharts();
+    window.addEventListener('ss:themechange', renderDashboardCharts);
 });
 </script>
 

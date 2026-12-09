@@ -320,51 +320,66 @@ document.addEventListener('DOMContentLoaded', function () {
     const profit  = <?= json_encode(array_map('floatval', array_column($regions, 'profit'))) ?>;
     const orders  = <?= json_encode(array_map('intval', array_column($regions, 'orders_count'))) ?>;
 
-    new Chart(document.getElementById('regionBarChart'), {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [
-                {
-                    label: 'Revenue ($)',
-                    data: revenue,
-                    backgroundColor: 'rgba(37, 99, 235, 0.85)',
-                    borderRadius: 5
-                },
-                {
-                    label: 'Profit ($)',
-                    data: profit,
-                    backgroundColor: 'rgba(16, 185, 129, 0.85)',
-                    borderRadius: 5
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: { beginAtZero: true, ticks: { callback: v => formatChartPKR(v) } }
-            }
-        }
-    });
+    let regionBarChart, regionOrdersChart;
 
-    new Chart(document.getElementById('regionOrdersChart'), {
-        type: 'doughnut',
-        data: {
-            labels: labels,
-            datasets: [{
-                data: orders,
-                backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#0ea5e9', '#8b5cf6'],
-                borderWidth: 0
-            }]
-        },
-        options: {
-            responsive: true,
-            cutout: '62%',
-            plugins: {
-                legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
+    function renderRegionCharts() {
+        const t = getChartTheme();
+        if (regionBarChart) regionBarChart.destroy();
+        if (regionOrdersChart) regionOrdersChart.destroy();
+
+        regionBarChart = new Chart(document.getElementById('regionBarChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Revenue (PKR)',
+                        data: revenue,
+                        backgroundColor: t.c1,
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'Profit (PKR)',
+                        data: profit,
+                        backgroundColor: t.c2,
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: t.textMuted } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: t.textMuted } },
+                    y: { beginAtZero: true, grid: { color: t.grid }, ticks: { color: t.textMuted, callback: v => formatChartPKR(v) } }
+                }
             }
-        }
-    });
+        });
+
+        regionOrdersChart = new Chart(document.getElementById('regionOrdersChart'), {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: orders,
+                    backgroundColor: [t.c1, t.c2, t.c3, t.c4, t.c5],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '62%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: t.textMuted, boxWidth: 12, padding: 14 } }
+                }
+            }
+        });
+    }
+
+    renderRegionCharts();
+    window.addEventListener('ss:themechange', renderRegionCharts);
 });
 </script>
 

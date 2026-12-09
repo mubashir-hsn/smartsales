@@ -92,9 +92,9 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="saas-card">
     <div class="saas-card-header flex-wrap gap-2">
         <h2 class="saas-card-title">Product Catalog (<?= count($products) ?>)</h2>
-        <div class="d-flex flex-wrap gap-2 align-items-center">
-            <form method="GET" class="d-flex align-items-center gap-2">
-                <select name="category_id" class="form-select form-select-sm" onchange="this.form.submit()" style="min-width: 180px;">
+        <div class="d-flex flex-wrap flex-sm-nowrap gap-2 align-items-center">
+            <form method="GET" class="m-0">
+                <select name="category_id" class="form-select form-select-sm" onchange="this.form.submit()" style="width: 175px;">
                     <option value="0">All Categories</option>
                     <?php foreach ($categories as $cat): ?>
                         <option value="<?= (int)$cat['id'] ?>" <?= $selectedCategory === (int)$cat['id'] ? 'selected' : '' ?>>
@@ -103,8 +103,8 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php endforeach; ?>
                 </select>
             </form>
-            <div class="input-group input-group-sm" style="max-width: 240px;">
-                <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+            <div class="input-group input-group-sm" style="width: 220px;">
+                <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
                 <input type="text" id="productSearch" class="form-control" placeholder="Search products...">
             </div>
         </div>
@@ -201,11 +201,11 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
                 <div class="row g-3 mb-3">
                     <div class="col-6">
-                        <label class="form-label small fw-semibold">Cost Price ($)</label>
+                        <label class="form-label small fw-semibold">Cost Price (PKR)</label>
                         <input type="number" step="0.01" min="0" name="cost_price" id="prodCost" class="form-control" required>
                     </div>
                     <div class="col-6">
-                        <label class="form-label small fw-semibold">Selling Price ($)</label>
+                        <label class="form-label small fw-semibold">Selling Price (PKR)</label>
                         <input type="number" step="0.01" min="0.01" name="selling_price" id="prodSell" class="form-control" required>
                     </div>
                 </div>

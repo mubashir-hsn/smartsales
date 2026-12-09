@@ -57,72 +57,80 @@ $flash = getFlash();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In | <?= e(APP_NAME) ?></title>
+    <script>
+    (function () {
+        const saved = localStorage.getItem('ss_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="<?= e(baseUrl('assets/css/style.css')) ?>" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #fdf7f0;
+        body.login-page {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1.5rem;
+            padding: 24px;
+            background-color: var(--bg);
+            color: var(--text);
         }
         .login-card {
             width: 100%;
-            max-width: 440px;
-            background: #ffffff;
-            border: 1px solid #fed7aa;
-            border-radius: 14px;
+            max-width: 420px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
             overflow: hidden;
         }
         .login-header {
-            padding: 2rem 2rem 1.25rem;
+            padding: 28px 24px 16px;
             text-align: center;
-            background-color: #fff3e4;
-            border-bottom: 1px solid #fed7aa;
+            border-bottom: 1px solid var(--border);
         }
         .brand-badge {
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
-            background-color: #f97316;
-            color: #ffffff;
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background-color: var(--primary-soft);
+            color: var(--primary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            margin-bottom: 12px;
         }
         .login-body {
-            padding: 1.5rem 2rem 2rem;
+            padding: 24px;
         }
         .demo-box {
-            background: #fdf7f0;
-            border: 1px solid #fed7aa;
-            border-radius: 10px;
-            padding: 0.85rem 1rem;
+            background-color: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
             font-size: 0.8rem;
         }
-        .btn-primary {
-            background-color: #f97316;
-            border-color: #f97316;
-        }
-        .btn-primary:hover, .btn-primary:focus {
-            background-color: #ea580c;
-            border-color: #ea580c;
-        }
-        .form-control:focus {
-            border-color: #f97316;
-            box-shadow: none;
+        .login-theme-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
         }
     </style>
 </head>
-<body>
+<body class="login-page">
+    <button type="button" class="btn-theme-toggle login-theme-btn" id="loginThemeToggle" aria-label="Toggle Light/Dark theme">
+        <i class="fa-regular fa-moon" id="loginThemeIcon"></i>
+        <span id="loginThemeLabel">Dark</span>
+    </button>
     <div class="login-card">
         <div class="login-header">
             <div class="brand-badge">
@@ -194,6 +202,28 @@ $flash = getFlash();
             document.getElementById('email').value = email;
             document.getElementById('password').value = password;
         }
+        (function () {
+            const btn = document.getElementById('loginThemeToggle');
+            const icon = document.getElementById('loginThemeIcon');
+            const label = document.getElementById('loginThemeLabel');
+            function sync() {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                icon.className = isDark ? 'fa-regular fa-sun' : 'fa-regular fa-moon';
+                label.textContent = isDark ? 'Light' : 'Dark';
+            }
+            sync();
+            btn.addEventListener('click', function () {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                const next = isDark ? 'light' : 'dark';
+                if (next === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                }
+                localStorage.setItem('ss_theme', next);
+                sync();
+            });
+        })();
     </script>
 </body>
 </html>

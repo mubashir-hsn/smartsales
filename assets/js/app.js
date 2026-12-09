@@ -6,6 +6,36 @@ document.addEventListener('DOMContentLoaded', function () {
     const body = document.body;
     const toggleBtn = document.getElementById('sidebarToggle');
     const backdrop = document.getElementById('sidebarBackdrop');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeToggleIcon = document.getElementById('themeToggleIcon');
+    const themeToggleLabel = document.getElementById('themeToggleLabel');
+
+    function syncThemeSwitchUI() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (themeToggleIcon) {
+            themeToggleIcon.className = isDark ? 'fa-regular fa-sun' : 'fa-regular fa-moon';
+        }
+        if (themeToggleLabel) {
+            themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+        }
+    }
+
+    syncThemeSwitchUI();
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const nextTheme = isDark ? 'light' : 'dark';
+            if (nextTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+            localStorage.setItem('ss_theme', nextTheme);
+            syncThemeSwitchUI();
+            window.dispatchEvent(new CustomEvent('ss:themechange', { detail: { theme: nextTheme } }));
+        });
+    }
 
     // Restore desktop sidebar state
     if (window.innerWidth >= 992 && localStorage.getItem('ss_sidebar_collapsed') === 'true') {

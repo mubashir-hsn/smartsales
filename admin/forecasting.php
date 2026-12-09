@@ -235,41 +235,58 @@ document.addEventListener('DOMContentLoaded', function () {
     const forecastSeries = histSma.map((v, idx) => (idx === histSma.length - 1 ? histActuals[idx] : v));
     forecastSeries.push(nextForecast);
 
-    new Chart(document.getElementById('forecastChart'), {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: [
-                {
-                    label: 'Actual Monthly Revenue ($)',
-                    data: actualSeries,
-                    borderColor: '#2563eb',
-                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
-                    fill: true,
-                    tension: 0.3,
-                    pointRadius: 4
+    let forecastChart;
+
+    function renderForecastChart() {
+        const t = getChartTheme();
+        if (forecastChart) forecastChart.destroy();
+
+        forecastChart = new Chart(document.getElementById('forecastChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Actual Monthly Revenue (PKR)',
+                        data: actualSeries,
+                        borderColor: t.c1,
+                        backgroundColor: 'color-mix(in srgb, ' + t.c1 + ' 12%, transparent)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 4,
+                        pointBackgroundColor: t.c1
+                    },
+                    {
+                        label: 'Moving Average & Forecast (PKR)',
+                        data: forecastSeries,
+                        borderColor: t.c3,
+                        borderDash: [6, 5],
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        pointRadius: 4,
+                        pointBackgroundColor: t.c3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: t.textMuted } }
                 },
-                {
-                    label: 'Moving Average & Forecast ($)',
-                    data: forecastSeries,
-                    borderColor: '#f59e0b',
-                    borderDash: [6, 5],
-                    backgroundColor: 'transparent',
-                    tension: 0.3,
-                    pointRadius: 4
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: { callback: v => formatChartPKR(v) }
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: t.textMuted } },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: t.grid },
+                        ticks: { color: t.textMuted, callback: v => formatChartPKR(v) }
+                    }
                 }
             }
-        }
-    });
+        });
+    }
+
+    renderForecastChart();
+    window.addEventListener('ss:themechange', renderForecastChart);
 });
 </script>
 
